@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Élan Studio — estética, piel y bienestar en Providencia. Tratamientos faciales y corporales personalizados.">
+  <meta name="theme-color" content="#F7F4F1">
+  <title>Élan Studio — Estética · Piel · Bienestar</title>
+  <style>
+    :root {
+      --bg: #F7F4F1;
+      --paper: #FFFDFC;
+      --beige: #E8DED6;
+      --dust: #C9A7A0;
+      --mauve: #A98D94;
+      --rosewood: #78615F;
+      --sage: #A8B2A0;
+      --ink: #383230;
+      --muted: #857A76;
+      --accent: #755B60;
+      --line: rgba(56,50,48,.10);
+      --sans: "Avenir Next", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --max: 1240px;
+      --pad: clamp(1.25rem, 5vw, 5rem);
+      --section: clamp(5.5rem, 10vw, 10rem);
+      --ease: cubic-bezier(.2,.75,.25,1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: .18;
+      background-image: radial-gradient(rgba(56,50,48,.22) .45px, transparent .55px);
+      background-size: 5px 5px;
+      mix-blend-mode: multiply;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    ::selection { background: var(--dust); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+    .container { width: min(var(--max), calc(100% - 2 * var(--pad))); margin-inline: auto; }
+    .section { padding-block: var(--section); position: relative; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      margin: 0 0 1.5rem;
+      color: var(--accent);
+      font-size: .69rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 2.4rem; height: 1px; background: currentColor; opacity: .65; }
+    .display {
+      margin: 0;
+      font-size: clamp(2rem, 3.4vw, 3.8rem);
+      font-weight: 350;
+      line-height: 1.05;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+    }
+    .display em { font-family: var(--serif); font-weight: 400; text-transform: none; color: var(--mauve); }
+    .body-copy { max-width: 38rem; color: var(--muted); font-size: clamp(.98rem, 1.3vw, 1.12rem); }
+    .btn {
+      display: inline-flex;
+      min-height: 3.35rem;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      padding: .8rem 1.45rem;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: .69rem;
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: transform .25s var(--ease), background .25s, color .25s;
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--rosewood); }
+    .btn--quiet { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn--quiet:hover { background: var(--paper); color: var(--accent); }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      padding-bottom: .25rem;
+      border-bottom: 1px solid currentColor;
+      font-size: .68rem;
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 6.2rem;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,253,252,.91);
+      backdrop-filter: blur(18px);
+    }
+    .header__inner {
+      width: min(1400px, calc(100% - 2 * clamp(1rem, 3vw, 3rem)));
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 2rem;
+    }
+    .brand { display: flex; align-items: center; gap: .75rem; min-width: max-content; }
+    .brand__mark { width: 2rem; height: 2rem; color: var(--accent); }
+    .brand__name { line-height: .85; }
+    .brand__name strong { display: block; font-size: 1.2rem; letter-spacing: .22em; font-weight: 500; }
+    .brand__name span { font-size: .53rem; letter-spacing: .38em; color: var(--muted); }
+    .brand__tag { font-size: .5rem; letter-spacing: .18em; color: var(--muted); white-space: nowrap; }
+    .nav { display: flex; justify-content: center; align-items: center; gap: clamp(.85rem, 1.5vw, 1.6rem); }
+    .nav a { font-size: .58rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
+    .nav a:hover { color: var(--mauve); }
+    .header__actions { display: flex; align-items: center; gap: 1rem; }
+    .instagram { font-family: var(--serif); font-size: .8rem; font-style: italic; color: var(--muted); }
+    .menu-toggle, .menu-button { display: none; }
+
+    .hero {
+      min-height: calc(100vh - 6.2rem);
+      display: grid;
+      align-items: stretch;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .hero__grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(34rem, 1.08fr); }
+    .hero__copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6vw, 7rem) clamp(3rem, 5vw, 5rem) max(var(--pad), calc((100vw - var(--max)) / 2));
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      margin: 0;
+      max-width: 13ch;
+      font-size: clamp(2.8rem, 4.5vw, 5rem);
+      line-height: .99;
+      font-weight: 350;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+    .hero h1 em { display: block; font-family: var(--serif); font-size: 1.04em; font-weight: 400; color: var(--mauve); text-transform: none; }
+    .hero__description { max-width: 32rem; margin: 2rem 0; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.15rem); }
+    .hero__buttons { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .hero__notes { margin-top: clamp(3rem, 7vw, 6rem); color: var(--muted); font-size: .6rem; letter-spacing: .22em; }
+    .hero__visual {
+      position: relative;
+      min-height: 42rem;
+      overflow: hidden;
+      background: var(--beige);
+    }
+    .hero__visual img { width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
+
+    .manifesto { background: var(--bg); }
+    .manifesto__grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 5vw; align-items: end; }
+    .manifesto__aside { color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1rem; }
+    .manifesto__statement { position: relative; }
+    .manifesto__statement::before { content: "“"; position: absolute; right: 0; top: -5rem; color: var(--beige); font-family: var(--serif); font-size: 11rem; line-height: 1; }
+    .manifesto__statement h2 { font-size: clamp(2.8rem, 6vw, 6.7rem); line-height: .92; font-weight: 300; letter-spacing: -.065em; margin: 0 0 2.2rem; }
+    .manifesto__statement h2 span { display: block; margin: .12em 0 .42em clamp(2rem, 8vw, 9rem); color: var(--mauve); font-family: var(--serif); font-style: italic; font-weight: 400; }
+    .manifesto__statement p { max-width: 35rem; margin-left: auto; color: var(--muted); font-size: 1.08rem; }
+
+    .treatments { background: var(--paper); }
+    .section-head { display: grid; grid-template-columns: 1fr .65fr; gap: 5vw; align-items: end; margin-bottom: clamp(4rem, 8vw, 7rem); }
+    .section-head .body-copy { margin: 0 0 .3rem; }
+    .treatment-list { border-top: 1px solid var(--line); }
+    .treatment {
+      display: grid;
+      grid-template-columns: 4rem 1.1fr .8fr .55fr;
+      min-height: 14rem;
+      align-items: center;
+      gap: 2rem;
+      border-bottom: 1px solid var(--line);
+      transition: background .35s var(--ease), padding .35s var(--ease);
+    }
+    .treatment:hover { background: var(--bg); padding-inline: 1.4rem; }
+    .treatment__number { align-self: start; padding-top: 2rem; color: var(--mauve); font-family: var(--serif); font-style: italic; font-size: .82rem; }
+    .treatment h3 { margin: 0; max-width: 15ch; font-size: clamp(1.4rem, 2.2vw, 2.3rem); font-weight: 350; line-height: 1.08; letter-spacing: -.035em; }
+    .treatment__info p { margin: 0 0 1.2rem; max-width: 28rem; color: var(--muted); font-size: .92rem; }
+    .treatment__time { display: block; color: var(--accent); font-size: .65rem; letter-spacing: .18em; }
+    .treatment__visual {
+      height: 10rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--beige);
+      border-radius: .15rem;
+    }
+    .treatment__visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s var(--ease); }
+    .treatment:hover .treatment__visual img { transform: scale(1.035); }
+    .treatment__action { margin-top: 1.2rem; color: var(--accent); }
+
+    .categories { background: var(--bg); overflow: hidden; }
+    .category-stack { margin-top: 4rem; display: grid; grid-template-columns: 1.1fr .9fr; grid-template-rows: auto auto; gap: 1rem; }
+    .category {
+      min-height: 27rem;
+      padding: clamp(2rem, 5vw, 5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background: var(--beige);
+      color: #fff;
+    }
+    .category::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(56,50,48,.06) 15%, rgba(56,50,48,.7) 100%); }
+    .category:nth-child(1) { grid-row: span 2; min-height: 55rem; }
+    .category__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+    .category:hover .category__photo { transform: scale(1.035); }
+    .category > :not(.category__photo) { position: relative; z-index: 1; }
+    .category__index { font-family: var(--serif); font-style: italic; color: rgba(255,255,255,.78); }
+    .category h3 { margin: 0 0 1rem; font-size: clamp(2.2rem, 5vw, 5rem); font-weight: 300; letter-spacing: -.055em; }
+    .category p { max-width: 28rem; margin: 0 0 2rem; color: rgba(255,255,255,.8); }
+
+    .diagnosis { background: var(--accent); color: #fff; overflow: hidden; }
+    .diagnosis::after { content: ""; position: absolute; width: 42rem; height: 42rem; right: -15rem; top: -18rem; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 5rem rgba(255,255,255,.025), 0 0 0 10rem rgba(255,255,255,.018); }
+    .diagnosis .eyebrow { color: #e8deda; }
+    .diagnosis__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 8vw; position: relative; z-index: 1; }
+    .diagnosis .body-copy { color: rgba(255,255,255,.68); margin-top: 2rem; }
+    .process { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid rgba(255,255,255,.18); border-left: 1px solid rgba(255,255,255,.18); }
+    .process__step { min-height: 12rem; padding: 1.7rem; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid rgba(255,255,255,.18); border-bottom: 1px solid rgba(255,255,255,.18); }
+    .process__step span { font-family: var(--serif); font-style: italic; color: var(--dust); }
+    .process__step strong { font-size: .72rem; letter-spacing: .18em; font-weight: 500; }
+
+    .routine { background: var(--paper); }
+    .routine__top { display: flex; justify-content: space-between; align-items: end; gap: 3rem; }
+    .routine__top p { max-width: 28rem; margin: 0; }
+    .routine-flow { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 5rem; }
+    .routine-step { min-height: 18rem; position: relative; display: grid; place-items: center; border-top: 1px solid var(--line); }
+    .routine-step::before { content: ""; position: absolute; width: clamp(8rem, 13vw, 12rem); aspect-ratio: 1; border: 1px solid var(--beige); border-radius: 50% 44% 55% 42%; transform: rotate(var(--r, 0deg)); background: rgba(232,222,214,.24); }
+    .routine-step:nth-child(2) { --r: 35deg; }
+    .routine-step:nth-child(3) { --r: -20deg; }
+    .routine-step:nth-child(4) { --r: 55deg; }
+    .routine-step strong { position: relative; font-size: .72rem; letter-spacing: .22em; }
+    .routine-step span { position: absolute; top: 1rem; left: 1rem; color: var(--mauve); font-family: var(--serif); font-style: italic; font-size: .75rem; }
+
+    .feature { background: var(--bg); }
+    .feature__grid { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 49rem; }
+    .feature__visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--beige);
+    }
+    .feature__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .feature__content { padding: clamp(3rem, 7vw, 7rem); background: var(--paper); display: flex; flex-direction: column; justify-content: center; }
+    .feature__content .body-copy { margin: 1.8rem 0 2.4rem; }
+    .feature__time { font-family: var(--serif); font-style: italic; color: var(--mauve); font-size: 1.1rem; }
+    .feature__steps { margin: 2rem 0 2.5rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .feature__steps li { display: flex; justify-content: space-between; padding: .8rem 0; border-bottom: 1px solid var(--line); font-size: .65rem; letter-spacing: .15em; }
+    .feature__steps li::before { content: "0" counter(list-item); color: var(--mauve); font-family: var(--serif); font-style: italic; }
+
+    .duo { display: grid; grid-template-columns: 1fr 1fr; }
+    .duo__panel { padding: clamp(4rem, 9vw, 9rem) max(var(--pad), calc((100vw - var(--max)) / 2)); min-height: 46rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+    .duo__panel:first-child { padding-right: clamp(3rem, 7vw, 7rem); background: #ede2dd; }
+    .duo__panel:last-child { padding-left: clamp(3rem, 7vw, 7rem); background: #dce0d7; }
+    .duo__panel::before { content: attr(data-letter); position: absolute; top: -3rem; right: -1rem; color: rgba(255,255,255,.38); font-family: var(--serif); font-size: 24rem; line-height: 1; }
+    .duo h3 { margin: 0 0 2rem; font-size: clamp(3rem, 6vw, 6rem); font-weight: 300; letter-spacing: -.06em; }
+    .duo ul { list-style: none; padding: 0; margin: 0 0 2.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; max-width: 25rem; }
+    .duo li { color: rgba(56,50,48,.7); font-family: var(--serif); font-style: italic; }
+
+    .experiences { background: var(--paper); }
+    .experience-list { margin-top: 4rem; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .experience { padding: clamp(2rem, 4vw, 4rem); min-height: 29rem; display: flex; flex-direction: column; border-right: 1px solid var(--line); position: relative; overflow: hidden; }
+    .experience:last-child { border-right: 0; }
+    .experience::after { content: ""; position: absolute; width: 11rem; height: 11rem; right: -5rem; top: -4rem; border: 1px solid var(--beige); border-radius: 60% 40% 50% 45%; }
+    .experience__number { color: var(--mauve); font-family: var(--serif); font-style: italic; }
+    .experience h3 { margin: auto 0 1.8rem; font-size: clamp(1.6rem, 2.5vw, 2.4rem); font-weight: 350; line-height: 1.1; }
+    .experience p { margin: 0; color: var(--muted); }
+    .experience__time { margin: 1.5rem 0 2rem; color: var(--accent); font-size: .65rem; letter-spacing: .18em; }
+
+    .results { background: var(--bg); overflow: hidden; }
+    .results__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; align-items: center; }
+    .results__orbit { aspect-ratio: 1; position: relative; display: grid; place-items: center; }
+    .results__orbit::before, .results__orbit::after { content: ""; position: absolute; inset: 7%; border: 1px solid var(--beige); border-radius: 48% 52% 61% 39%; transform: rotate(18deg); }
+    .results__orbit::after { inset: 22%; transform: rotate(-28deg); border-color: rgba(169,141,148,.38); }
+    .results__center { width: 35%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--dust); color: #fff; font-family: var(--serif); font-style: italic; text-align: center; }
+    .orbit-label { position: absolute; font-size: .62rem; letter-spacing: .16em; }
+    .orbit-label:nth-of-type(1) { top: 2%; left: 40%; }
+    .orbit-label:nth-of-type(2) { right: 0; top: 32%; }
+    .orbit-label:nth-of-type(3) { right: 10%; bottom: 13%; }
+    .orbit-label:nth-of-type(4) { left: 9%; bottom: 13%; }
+    .orbit-label:nth-of-type(5) { left: 0; top: 32%; }
+    .results__copy .body-copy { margin: 2rem 0; }
+    .disclaimer { padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+
+    .professional { background: var(--paper); }
+    .professional__grid { display: grid; grid-template-columns: .8fr 1.2fr; min-height: 44rem; }
+    .professional__portrait { position: relative; overflow: hidden; background: var(--beige); }
+    .professional__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+    .professional__content { padding: clamp(3rem, 8vw, 8rem); display: flex; flex-direction: column; justify-content: center; }
+    .professional__content h3 { margin: 2.5rem 0 .4rem; font-size: 1.3rem; letter-spacing: .14em; font-weight: 450; }
+    .professional__role { margin: 0; color: var(--mauve); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; }
+    .professional__content .body-copy { margin: 2rem 0; }
+    .demo-label { color: var(--muted); font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; }
+
+    .space { background: var(--bg); }
+    .space__gallery { display: grid; grid-template-columns: 1.25fr .75fr; grid-template-rows: repeat(2, 20rem); gap: 1rem; margin-top: 4rem; }
+    .space-card { position: relative; overflow: hidden; background: var(--beige); }
+    .space-card:first-child { grid-row: span 2; }
+    .space-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(56,50,48,.56)); }
+    .space-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+    .space-card:hover img { transform: scale(1.03); }
+    .space-card__label { position: absolute; z-index: 1; left: 1.5rem; bottom: 1.4rem; color: #fff; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; }
+
+    .testimonials { background: var(--paper); }
+    .quotes { margin-top: 4rem; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .quote { padding: 3rem clamp(1.5rem, 3vw, 3rem); border-right: 1px solid var(--line); }
+    .quote:last-child { border-right: 0; }
+    .quote::before { content: "“"; display: block; color: var(--dust); font-family: var(--serif); font-size: 4rem; line-height: .65; }
+    .quote blockquote { margin: 2rem 0 3rem; font-family: var(--serif); font-size: 1.12rem; line-height: 1.65; font-style: italic; }
+    .quote cite { font-style: normal; font-size: .63rem; letter-spacing: .18em; }
+
+    .instagram-section { background: var(--bg); }
+    .instagram-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+    .instagram-handle { color: var(--accent); font-family: var(--serif); font-size: 1.25rem; font-style: italic; }
+    .instagram-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 4rem; }
+    .insta-tile { aspect-ratio: 1; display: flex; align-items: flex-end; position: relative; overflow: hidden; background: var(--beige); }
+    .insta-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgba(56,50,48,.58)); }
+    .insta-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+    .insta-tile:hover img { transform: scale(1.04); }
+    .insta-tile span { position: absolute; z-index: 1; left: 1.2rem; bottom: 1.2rem; color: #fff; font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; }
+
+    .booking { background: var(--paper); }
+    .booking__card { display: grid; grid-template-columns: 1fr .9fr; overflow: hidden; background: var(--beige); }
+    .booking__copy { padding: clamp(3rem, 7vw, 7rem); }
+    .booking__copy .body-copy { margin: 1.7rem 0 2.5rem; }
+    .booking__buttons { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .booking__hours { padding: clamp(3rem, 7vw, 7rem); background: var(--accent); color: #fff; display: flex; flex-direction: column; justify-content: center; }
+    .hours-row { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,.17); font-size: .7rem; letter-spacing: .12em; }
+    .booking__note { margin: 2rem 0 0; color: rgba(255,255,255,.62); font-size: .58rem; letter-spacing: .17em; }
+
+    .faq { background: var(--bg); }
+    .faq__grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 8vw; }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { list-style: none; cursor: pointer; padding: 1.5rem 3rem 1.5rem 0; position: relative; font-size: .88rem; letter-spacing: .04em; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: .4rem; top: 1.25rem; color: var(--mauve); font-family: var(--serif); font-size: 1.5rem; font-weight: 300; }
+    details[open] summary::after { content: "–"; }
+    details p { margin: 0; padding: 0 3rem 1.6rem 0; color: var(--muted); font-size: .88rem; max-width: 42rem; }
+
+    .location { background: var(--paper); }
+    .location__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2rem; align-items: stretch; }
+    .location__copy { padding: clamp(2rem, 5vw, 5rem) 0; }
+    .address { margin: 2rem 0; font-family: var(--serif); font-size: 1.2rem; font-style: italic; color: var(--mauve); }
+    .location__actions { margin-top: 1.8rem; }
+    .location__facts { display: grid; gap: .8rem; margin-top: 3rem; }
+    .location__facts span { padding-bottom: .7rem; border-bottom: 1px solid var(--line); font-size: .62rem; letter-spacing: .16em; }
+    .map { min-height: 35rem; background: #e6e8e2; padding: 1.5rem; }
+    .map iframe { display: block; width: 100%; height: 100%; min-height: inherit; border: 0; filter: saturate(.82) contrast(.96); }
+
+    .contact { background: var(--bg); padding-block: 4rem; border-top: 1px solid var(--line); }
+    .contact__grid { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 2rem; }
+    .contact__item small { display: block; margin-bottom: .75rem; color: var(--muted); font-size: .55rem; letter-spacing: .17em; text-transform: uppercase; }
+    .contact__item a, .contact__item address { font-style: normal; font-family: var(--serif); font-size: 1rem; }
+
+    .reservation { background: var(--paper); }
+    .reservation__grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(3rem, 8vw, 8rem); align-items: start; }
+    .reservation__intro { position: sticky; top: 8rem; }
+    .reservation__intro .body-copy { margin: 2rem 0; }
+    .reservation__note { display: flex; gap: .8rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .72rem; }
+    .reservation__note::before { content: "i"; flex: 0 0 1.4rem; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; border: 1px solid var(--dust); border-radius: 50%; color: var(--accent); font-family: var(--serif); font-style: italic; }
+    .booking-form { padding: clamp(2rem, 4vw, 4rem); border: 1px solid var(--line); background: var(--bg); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem; }
+    .form-field { display: grid; gap: .65rem; }
+    .form-field--wide { grid-column: 1 / -1; }
+    .form-field label { color: var(--accent); font-size: .6rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      min-height: 3.5rem;
+      padding: .85rem 1rem;
+      border: 1px solid rgba(56,50,48,.16);
+      border-radius: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-field textarea { min-height: 7rem; resize: vertical; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--mauve); box-shadow: 0 0 0 3px rgba(169,141,148,.12); }
+    .form-hint { margin: 0; color: var(--muted); font-size: .68rem; }
+    .booking-form__footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 1.8rem; }
+    .booking-form__footer p { margin: 0; max-width: 18rem; color: var(--muted); font-size: .65rem; }
+    .booking-form .btn { border: 0; cursor: pointer; }
+    .form-status { min-height: 1.3rem; margin: .9rem 0 0; color: var(--accent); font-size: .72rem; }
+
+    .final-cta { background: linear-gradient(145deg, #d9c3bf, var(--dust)); text-align: center; overflow: hidden; }
+    .final-cta::before, .final-cta::after { content: ""; position: absolute; width: 24rem; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.38); border-radius: 46% 54% 58% 42%; }
+    .final-cta::before { left: -12rem; top: -8rem; }
+    .final-cta::after { right: -11rem; bottom: -10rem; }
+    .final-cta .container { position: relative; z-index: 1; }
+    .final-cta .display { max-width: 12ch; margin-inline: auto; font-size: clamp(2.8rem, 6vw, 6.2rem); }
+    .final-cta p { max-width: 34rem; margin: 2rem auto; color: rgba(56,50,48,.72); }
+    .final-cta__buttons { display: flex; justify-content: center; gap: .7rem; flex-wrap: wrap; }
+
+    .footer { background: #4f4242; color: #f8f3f0; padding: 5rem 0 2rem; }
+    .footer__grid { display: grid; grid-template-columns: 1.4fr .7fr 1fr; gap: 6vw; }
+    .footer .brand__name span, .footer .brand__tag { color: rgba(255,255,255,.55); }
+    .footer .brand__mark { color: var(--dust); }
+    .footer__tagline { margin-top: 1.5rem; color: rgba(255,255,255,.55); font-size: .58rem; letter-spacing: .18em; }
+    .footer h4 { margin: 0 0 1.5rem; color: var(--dust); font-size: .57rem; letter-spacing: .18em; font-weight: 500; text-transform: uppercase; }
+    .footer__links { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1.5rem; }
+    .footer__links a, .footer__contact p, .footer__contact a { color: rgba(255,255,255,.7); font-size: .78rem; margin: 0 0 .6rem; }
+    .footer__bottom { display: flex; justify-content: space-between; gap: 2rem; margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.42); font-size: .57rem; letter-spacing: .1em; }
+
+    .floating-book {
+      position: fixed;
+      z-index: 45;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .85rem 1.15rem;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 .8rem 2.5rem rgba(56,50,48,.24);
+      font-size: .62rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: transform .25s var(--ease), background .25s;
+    }
+    .floating-book:hover { transform: translateY(-3px); background: var(--rosewood); }
+    .floating-book__icon { width: 1.25rem; height: 1.25rem; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; letter-spacing: 0; }
+
+    @media (max-width: 1120px) {
+      .brand__tag, .instagram, .nav a:nth-child(4), .nav a:nth-child(5) { display: none; }
+      .hero__grid { grid-template-columns: 1fr 1fr; }
+      .treatment { grid-template-columns: 3rem 1fr 1fr .65fr; gap: 1.25rem; }
+    }
+
+    @media (max-width: 840px) {
+      html { scroll-padding-top: 5rem; }
+      .header { height: 5rem; }
+      .header__inner { grid-template-columns: 1fr auto; }
+      .header__actions > .btn { display: none; }
+      .menu-button { display: grid; width: 2.8rem; height: 2.8rem; place-items: center; cursor: pointer; border: 1px solid var(--line); }
+      .menu-button span, .menu-button::before, .menu-button::after { content: ""; width: 1.15rem; height: 1px; background: var(--ink); transition: transform .25s, opacity .25s; }
+      .menu-button { gap: .28rem; }
+      .nav {
+        position: fixed;
+        inset: 5rem 0 auto;
+        padding: 2rem var(--pad) 2.5rem;
+        display: grid;
+        gap: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        transform: translateY(-120%);
+        visibility: hidden;
+        transition: transform .35s var(--ease), visibility .35s;
+      }
+      .nav a, .nav a:nth-child(4), .nav a:nth-child(5) { display: block; padding: .85rem 0; border-bottom: 1px solid var(--line); font-size: .68rem; }
+      .menu-toggle:checked ~ .nav { transform: translateY(0); visibility: visible; }
+      .menu-toggle:checked ~ .header__actions .menu-button span { opacity: 0; }
+      .menu-toggle:checked ~ .header__actions .menu-button::before { transform: translateY(.29rem) rotate(45deg); }
+      .menu-toggle:checked ~ .header__actions .menu-button::after { transform: translateY(-.29rem) rotate(-45deg); }
+      .hero { min-height: auto; }
+      .hero__grid { grid-template-columns: 1fr; }
+      .hero__copy { padding: 5rem var(--pad) 3.5rem; }
+      .hero__notes { margin-top: 3rem; }
+      .hero__visual { min-height: 75vw; }
+      .hero__visual img { object-position: 62% center; }
+      .manifesto__grid, .section-head, .diagnosis__grid, .results__grid, .professional__grid, .booking__card, .faq__grid, .location__grid, .reservation__grid { grid-template-columns: 1fr; }
+      .reservation__intro { position: static; }
+      .manifesto__aside { display: none; }
+      .manifesto__statement h2 span { margin-left: 1rem; }
+      .section-head { gap: 2rem; }
+      .treatment { grid-template-columns: 2.5rem 1fr; padding-block: 2rem; }
+      .treatment__number { padding-top: .3rem; }
+      .treatment__info, .treatment__visual { grid-column: 2; }
+      .treatment__visual { width: 100%; height: 18rem; }
+      .category-stack { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .category:nth-child(1) { grid-row: auto; min-height: 33rem; }
+      .category { min-height: 26rem; }
+      .routine__top { display: block; }
+      .routine__top p { margin-top: 2rem; }
+      .routine-flow { grid-template-columns: repeat(2, 1fr); }
+      .feature__grid { grid-template-columns: 1fr; }
+      .feature__visual { min-height: 30rem; }
+      .duo { grid-template-columns: 1fr; }
+      .duo__panel { min-height: 38rem; padding-inline: var(--pad) !important; }
+      .experience-list { grid-template-columns: 1fr; }
+      .experience { min-height: 24rem; border-right: 0; border-bottom: 1px solid var(--line); }
+      .experience:last-child { border-bottom: 0; }
+      .results__orbit { max-width: 34rem; margin-inline: auto; width: 100%; }
+      .professional__portrait { min-height: 34rem; }
+      .space__gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 28rem 18rem; }
+      .space-card:first-child { grid-column: span 2; grid-row: auto; }
+      .quotes { grid-template-columns: 1fr; }
+      .quote { border-right: 0; border-bottom: 1px solid var(--line); }
+      .instagram-grid { grid-template-columns: repeat(2, 1fr); }
+      .booking__hours { min-height: 30rem; }
+      .map { min-height: 28rem; }
+      .contact__grid { grid-template-columns: 1fr 1fr; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .footer__brand { grid-column: span 2; }
+      .booking-form__footer { align-items: flex-start; }
+    }
+
+    @media (max-width: 560px) {
+      :root { --pad: 1.25rem; --section: 5.5rem; }
+      .brand__mark { width: 1.7rem; }
+      .brand__name strong { font-size: 1.05rem; }
+      .hero__copy { padding-top: 4rem; }
+      .hero h1 { font-size: clamp(2.6rem, 13vw, 4rem); }
+      .hero__buttons, .booking__buttons { display: grid; }
+      .hero__buttons .btn, .booking__buttons .btn { width: 100%; }
+      .hero__visual { min-height: 30rem; }
+      .visual-caption { left: 1.25rem; bottom: 1.25rem; }
+      .treatment { grid-template-columns: 2.3rem 1fr; gap: 1rem; padding: 2rem 0; }
+      .treatment:hover { padding-inline: .6rem; }
+      .treatment__number { padding-top: .3rem; }
+      .treatment__info { grid-column: 2; }
+      .treatment__visual { grid-column: 2; height: 14rem; }
+      .category { padding: 2rem; }
+      .process { grid-template-columns: 1fr; }
+      .process__step { min-height: 8rem; }
+      .routine-flow { grid-template-columns: 1fr; }
+      .routine-step { min-height: 14rem; }
+      .feature__visual { min-height: 25rem; }
+      .feature__content { padding: 3rem 1.5rem; }
+      .duo__panel { min-height: 32rem; }
+      .results__orbit { margin-top: 2rem; }
+      .professional__portrait { min-height: 29rem; }
+      .space__gallery { grid-template-columns: 1fr; grid-template-rows: repeat(3, 20rem); }
+      .space-card:first-child { grid-column: auto; }
+      .instagram-head { display: block; }
+      .instagram-handle { display: inline-block; margin-top: 1.5rem; }
+      .instagram-grid { gap: .45rem; }
+      .insta-tile { padding: .8rem; }
+      .insta-tile span { left: .8rem; bottom: .8rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field--wide { grid-column: auto; }
+      .booking-form { padding: 1.35rem; }
+      .booking-form__footer { display: grid; }
+      .booking-form__footer .btn { width: 100%; }
+      .faq__grid { gap: 3rem; }
+      .location__copy { padding-top: 0; }
+      .map { min-height: 23rem; padding: .5rem; }
+      .contact__grid { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; }
+      .footer__brand { grid-column: auto; }
+      .footer__bottom { display: block; }
+      .footer__bottom span { display: block; margin-top: .5rem; }
+      .floating-book { right: .75rem; bottom: .75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="inicio">
+    <div class="header__inner">
+      <a class="brand" href="#inicio" aria-label="Élan Studio, inicio">
+        <svg class="brand__mark" viewBox="0 0 48 48" role="img" aria-label="Símbolo Élan">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1"/>
+          <path d="M31 13c-8 1-14 6-14 13 0 5 4 8 9 7 4-1 7-4 8-8-5 2-10 2-15 0" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          <path d="M17 34c4-7 8-12 14-16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__name"><strong>ÉLAN</strong><span>STUDIO</span></span>
+        <span class="brand__tag">ESTÉTICA · PIEL · BIENESTAR</span>
+      </a>
+      <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Abrir menú">
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a><a href="#tratamientos">Tratamientos</a><a href="#facial">Facial</a><a href="#corporal">Corporal</a><a href="#nosotros">Nosotros</a><a href="#reservas">Reservas</a><a href="#contacto">Contacto</a>
+      </nav>
+      <div class="header__actions">
+        <a class="instagram" href="https://www.instagram.com/elan.studio" target="_blank" rel="noopener" aria-label="Instagram de Élan Studio">Instagram</a>
+        <a class="btn" data-wa-message="Hola, quisiera consultar disponibilidad para agendar un tratamiento en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20agendar%20un%20tratamiento%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar hora</a>
+        <label class="menu-button" for="menu-toggle" aria-label="Abrir o cerrar menú"><span></span></label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Estética avanzada · Santiago</p>
+          <h1 id="hero-title">Cuidamos tu piel. Realzamos <em>tu mejor versión.</em></h1>
+          <p class="hero__description">Tratamientos faciales y corporales personalizados para cuidar tu piel, sentirte bien y potenciar resultados de manera natural.</p>
+          <div class="hero__buttons">
+            <a class="btn" data-wa-message="Hola, quisiera consultar disponibilidad para agendar un tratamiento en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20agendar%20un%20tratamiento%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar hora <span>↗</span></a>
+            <a class="btn btn--quiet" href="#tratamientos">Ver tratamientos</a>
+          </div>
+          <div class="hero__notes">FACIAL · CORPORAL · BIENESTAR</div>
+        </div>
+        <div class="hero__visual">
+          <img src="assets/banner.png" alt="Tratamiento facial profesional en Élan Studio" width="1717" height="916" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto section">
+      <div class="container manifesto__grid">
+        <p class="manifesto__aside">Belleza que se siente propia.</p>
+        <div class="manifesto__statement">
+          <h2>NO SE TRATA<br>DE CAMBIARTE.<span>Se trata<br>de cuidarte.</span></h2>
+          <p>Cada piel es distinta. Por eso evaluamos, recomendamos y acompañamos cada tratamiento de manera personalizada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="treatments section" id="tratamientos">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="eyebrow">Nuestros tratamientos</p><h2 class="display">Tratamientos<br>pensados para ti.</h2></div>
+          <p class="body-copy">Una selección de cuidados faciales y corporales que adaptamos a lo que tu piel y tu momento necesitan.</p>
+        </header>
+        <div class="treatment-list">
+          <article class="treatment">
+            <span class="treatment__number">01</span><h3>Limpieza facial profunda</h3>
+            <div class="treatment__info"><p>Limpieza, extracción, hidratación y cuidado adaptado a tu piel.</p><span class="treatment__time">DURACIÓN · 60 MIN</span><a class="text-link treatment__action" data-wa-message="Hola, quisiera consultar disponibilidad para una limpieza facial profunda en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20limpieza%20facial%20profunda%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar →</a></div>
+            <div class="treatment__visual"><img src="assets/limpieza-facial-y-profunda.png" alt="Limpieza facial profunda" width="1672" height="941" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="treatment">
+            <span class="treatment__number">02</span><h3>Hidratación facial</h3>
+            <div class="treatment__info"><p>Tratamiento enfocado en recuperar luminosidad, confort y nivel de hidratación.</p><span class="treatment__time">DURACIÓN · 50 MIN</span><a class="text-link treatment__action" data-wa-message="Hola, quisiera consultar disponibilidad para una hidratación facial en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20hidrataci%C3%B3n%20facial%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar →</a></div>
+            <div class="treatment__visual"><img src="assets/hidratacion-facial.png" alt="Hidratación facial" width="1672" height="941" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="treatment">
+            <span class="treatment__number">03</span><h3>Peeling</h3>
+            <div class="treatment__info"><p>Renovación superficial para mejorar textura y apariencia general de la piel.</p><span class="treatment__time">DURACIÓN · 45 MIN</span><a class="text-link treatment__action" data-wa-message="Hola, quisiera consultar disponibilidad para un peeling en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20un%20peeling%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar →</a></div>
+            <div class="treatment__visual"><img src="assets/peeling.png" alt="Tratamiento peeling facial" width="1774" height="887" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="treatment">
+            <span class="treatment__number">04</span><h3>Radiofrecuencia facial</h3>
+            <div class="treatment__info"><p>Tratamiento no invasivo enfocado en firmeza y apariencia de la piel.</p><span class="treatment__time">DURACIÓN · 45 MIN</span><a class="text-link treatment__action" data-wa-message="Hola, quisiera consultar disponibilidad para radiofrecuencia facial en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20radiofrecuencia%20facial%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar →</a></div>
+            <div class="treatment__visual"><img src="assets/radiofrecuencia-facial.png" alt="Radiofrecuencia facial" width="1536" height="1024" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="treatment">
+            <span class="treatment__number">05</span><h3>Drenaje linfático</h3>
+            <div class="treatment__info"><p>Masaje orientado a favorecer circulación y bienestar corporal.</p><span class="treatment__time">DURACIÓN · 60 MIN</span><a class="text-link treatment__action" data-wa-message="Hola, quisiera consultar disponibilidad para drenaje linfático en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20drenaje%20linf%C3%A1tico%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar →</a></div>
+            <div class="treatment__visual"><img src="assets/drenaje-linfatico.png" alt="Drenaje linfático" width="1536" height="1024" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="treatment">
+            <span class="treatment__number">06</span><h3>Masaje relajante</h3>
+            <div class="treatment__info"><p>Experiencia enfocada en relajación, descanso y bienestar.</p><span class="treatment__time">DURACIÓN · 60 MIN</span><a class="text-link treatment__action" data-wa-message="Hola, quisiera consultar disponibilidad para un masaje relajante en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20un%20masaje%20relajante%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar →</a></div>
+            <div class="treatment__visual"><img src="assets/masaje-relajante.png" alt="Masaje relajante" width="1536" height="1024" loading="lazy" decoding="async"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories section">
+      <div class="container">
+        <p class="eyebrow">Tres formas de cuidarte</p><h2 class="display">Elige cómo quieres<br><em>sentirte hoy.</em></h2>
+        <div class="category-stack">
+          <article class="category" id="facial"><img class="category__photo" src="assets/facial.png" alt="Tratamiento facial en Élan Studio" width="1536" height="1024" loading="lazy" decoding="async"><span class="category__index">01 / rostro</span><div><h3>FACIAL</h3><p>Tratamientos pensados para limpieza, hidratación, textura y cuidado de la piel.</p><a class="text-link" href="#limpieza">Explorar facial <span>→</span></a></div></article>
+          <article class="category" id="corporal"><img class="category__photo" src="assets/corporal.png" alt="Tratamiento corporal en Élan Studio" width="1536" height="1024" loading="lazy" decoding="async"><span class="category__index">02 / cuerpo</span><div><h3>CORPORAL</h3><p>Bienestar, masajes y tratamientos para distintas necesidades.</p><a class="text-link" data-wa-message="Hola, quisiera consultar disponibilidad para un masaje relajante en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20un%20masaje%20relajante%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Consultar <span>→</span></a></div></article>
+          <article class="category"><img class="category__photo" src="assets/rituales.png" alt="Ritual de bienestar en Élan Studio" width="1536" height="1024" loading="lazy" decoding="async"><span class="category__index">03 / pausa</span><div><h3>RITUALES</h3><p>Experiencias combinadas enfocadas en relajación y cuidado integral.</p><a class="text-link" href="#experiencias">Ver experiencias <span>→</span></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="diagnosis section" id="evaluacion">
+      <div class="container diagnosis__grid">
+        <div><p class="eyebrow">Evaluación personalizada</p><h2 class="display">Primero,<br>entendemos<br>tu piel.</h2><p class="body-copy">Antes de recomendar un tratamiento evaluamos tus necesidades, hábitos y objetivos para definir una opción adecuada.</p><a class="text-link" data-wa-message="Hola, quisiera agendar una evaluación para conocer qué tratamiento me recomiendan en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20para%20conocer%20qu%C3%A9%20tratamiento%20me%20recomiendan%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar evaluación →</a></div>
+        <div class="process" aria-label="Proceso de atención">
+          <div class="process__step"><span>01</span><strong>EVALUACIÓN</strong></div><div class="process__step"><span>02</span><strong>RECOMENDACIÓN</strong></div><div class="process__step"><span>03</span><strong>TRATAMIENTO</strong></div><div class="process__step"><span>04</span><strong>SEGUIMIENTO</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="routine section">
+      <div class="container">
+        <div class="routine__top"><div><p class="eyebrow">Acompañamiento</p><h2 class="display">Tu rutina<br>empieza aquí.</h2></div><p class="body-copy">Pequeños hábitos, elegidos con intención. Te orientamos para que el cuidado continúe también fuera del estudio.</p></div>
+        <div class="routine-flow"><div class="routine-step"><span>01</span><strong>LIMPIAR</strong></div><div class="routine-step"><span>02</span><strong>HIDRATAR</strong></div><div class="routine-step"><span>03</span><strong>PROTEGER</strong></div><div class="routine-step"><span>04</span><strong>TRATAR</strong></div></div>
+      </div>
+    </section>
+
+    <section class="feature section" id="limpieza">
+      <div class="container feature__grid">
+        <div class="feature__visual"><img src="assets/tratamiento-destacado.png" alt="Preparación premium para tratamiento facial" width="1402" height="1122" loading="lazy" decoding="async"></div>
+        <div class="feature__content">
+          <p class="eyebrow">Tratamiento destacado</p><h2 class="display">El punto de partida para una piel cuidada.</h2><p class="body-copy">Un protocolo completo y personalizado que limpia, equilibra y devuelve confort a tu piel.</p><span class="feature__time">60 minutos de cuidado</span>
+          <ol class="feature__steps"><li>EVALUACIÓN</li><li>LIMPIEZA</li><li>EXTRACCIÓN</li><li>HIDRATACIÓN</li><li>FINALIZACIÓN</li></ol>
+          <a class="btn" data-wa-message="Hola, quisiera consultar disponibilidad para una limpieza facial profunda en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20limpieza%20facial%20profunda%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Agendar limpieza facial</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="duo" aria-label="Tratamientos faciales y corporales">
+      <article class="duo__panel" data-letter="F"><p class="eyebrow">Para tu piel</p><h3>FACIAL</h3><ul><li>limpieza</li><li>hidratación</li><li>renovación</li><li>firmeza</li><li>luminosidad</li></ul><a class="text-link" href="#tratamientos">Ver facial <span>→</span></a></article>
+      <article class="duo__panel" data-letter="C"><p class="eyebrow">Para tu cuerpo</p><h3>CORPORAL</h3><ul><li>drenaje</li><li>relajación</li><li>bienestar</li><li>masaje</li><li>cuidado</li></ul><a class="text-link" href="#tratamientos">Ver corporal <span>→</span></a></article>
+    </section>
+
+    <section class="experiences section" id="experiencias">
+      <div class="container"><p class="eyebrow">Tiempo para ti</p><h2 class="display">Experiencias<br><em>Élan.</em></h2>
+        <div class="experience-list">
+          <article class="experience"><span class="experience__number">01</span><h3>Experiencia Glow</h3><p>Limpieza facial<br>+ hidratación</p><span class="experience__time">90 MIN</span><a class="text-link" data-wa-message="Hola, quisiera consultar disponibilidad para la Experiencia Glow en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20la%20Experiencia%20Glow%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Consultar disponibilidad →</a></article>
+          <article class="experience"><span class="experience__number">02</span><h3>Experiencia Reset</h3><p>Drenaje<br>+ masaje relajante</p><span class="experience__time">90 MIN</span><a class="text-link" data-wa-message="Hola, quisiera consultar disponibilidad para la Experiencia Reset en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20la%20Experiencia%20Reset%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Consultar disponibilidad →</a></article>
+          <article class="experience"><span class="experience__number">03</span><h3>Experiencia Élan</h3><p>Facial personalizado<br>+ masaje</p><span class="experience__time">120 MIN</span><a class="text-link" data-wa-message="Hola, quisiera consultar disponibilidad para la Experiencia Élan en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20la%20Experiencia%20%C3%89lan%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">Consultar disponibilidad →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="results section">
+      <div class="container results__grid">
+        <div class="results__orbit" aria-label="Conceptos de resultados y bienestar"><span class="orbit-label">HIDRATACIÓN</span><span class="orbit-label">TEXTURA</span><span class="orbit-label">LUMINOSIDAD</span><span class="orbit-label">CONFORT</span><span class="orbit-label">BIENESTAR</span><div class="results__center">cuidado<br>continuo</div></div>
+        <div class="results__copy"><p class="eyebrow">Cuidado responsable</p><h2 class="display">Resultados que empiezan con buen cuidado.</h2><p class="body-copy">Una experiencia consciente, protocolos elegidos para ti y recomendaciones que respetan el ritmo de tu piel.</p><p class="disclaimer">Los resultados pueden variar según cada persona, tratamiento y continuidad del cuidado.</p></div>
+      </div>
+    </section>
+
+    <section class="professional section" id="nosotros">
+      <div class="container professional__grid">
+        <div class="professional__portrait"><img src="assets/nuestra-especialista.png" alt="Valentina Ríos, cosmetóloga de Élan Studio" width="1086" height="1448" loading="lazy" decoding="async"></div>
+        <div class="professional__content"><p class="eyebrow">Nuestra especialista</p><h2 class="display">Cuidado en<br>buenas manos.</h2><h3>VALENTINA RÍOS</h3><p class="professional__role">Cosmetóloga · Especialista en cuidado facial</p><p class="body-copy">Su enfoque combina evaluación personalizada, cuidado de la piel y una experiencia cercana durante cada sesión.</p><span class="demo-label">Contenido demostrativo</span></div>
+      </div>
+    </section>
+
+    <section class="space section">
+      <div class="container"><p class="eyebrow">El estudio</p><h2 class="display">Un espacio<br><em>para ti.</em></h2>
+        <div class="space__gallery">
+          <div class="space-card"><img src="assets/recepcion.png" alt="Recepción de Élan Studio" width="1448" height="1086" loading="lazy" decoding="async"><span class="space-card__label">Recepción</span></div>
+          <div class="space-card"><img src="assets/cabina-facial.png" alt="Cabina facial de Élan Studio" width="1448" height="1086" loading="lazy" decoding="async"><span class="space-card__label">Cabina facial</span></div>
+          <div class="space-card"><img src="assets/espacio-de-binestar-png.png" alt="Espacio de bienestar de Élan Studio" width="1536" height="1024" loading="lazy" decoding="async"><span class="space-card__label">Espacio de bienestar</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials section">
+      <div class="container"><p class="eyebrow">Experiencias</p><h2 class="display">Lo que se siente<br>cuando te cuidan.</h2>
+        <div class="quotes"><article class="quote"><blockquote>Me encantó la atención. Me explicaron todo antes del tratamiento y salí con la piel increíblemente hidratada.</blockquote><cite>CAMILA M.</cite></article><article class="quote"><blockquote>El lugar es precioso, muy tranquilo y la atención se siente realmente personalizada.</blockquote><cite>SOFÍA R.</cite></article><article class="quote"><blockquote>Fui por una limpieza facial y terminé agendando mi próxima sesión. Muy buena experiencia.</blockquote><cite>DANIELA P.</cite></article></div>
+        <p class="demo-label" style="margin-top:1.5rem">Testimonios demostrativos</p>
+      </div>
+    </section>
+
+    <section class="instagram-section section">
+      <div class="container"><div class="instagram-head"><div><p class="eyebrow">Diario Élan</p><h2 class="display">Síguenos<br>y conoce más.</h2></div><a class="instagram-handle" href="https://www.instagram.com/elan.studio" target="_blank" rel="noopener">@elan.studio ↗</a></div>
+        <div class="instagram-grid" aria-label="Diario editorial de Élan Studio"><div class="insta-tile"><img src="assets/diarioelan-tratamiento.png" alt="Tratamiento en Diario Élan" width="1536" height="1024" loading="lazy" decoding="async"><span>Tratamiento</span></div><div class="insta-tile"><img src="assets/diarioelan-piel.png" alt="Cuidado de la piel en Diario Élan" width="881" height="887" loading="lazy" decoding="async"><span>Piel</span></div><div class="insta-tile"><img src="assets/diarioelan-resultado.png" alt="Resultado de cuidado facial en Diario Élan" width="881" height="887" loading="lazy" decoding="async"><span>Resultado</span></div><div class="insta-tile"><img src="assets/diarioelan-centro.png" alt="Interior del centro en Diario Élan" width="712" height="724" loading="lazy" decoding="async"><span>Centro</span></div><div class="insta-tile"><img src="assets/diarioelan-rutina.png" alt="Rutina de cuidado en Diario Élan" width="700" height="724" loading="lazy" decoding="async"><span>Rutina</span></div><div class="insta-tile"><img src="assets/diarioelan-bienestar.png" alt="Bienestar en Diario Élan" width="712" height="724" loading="lazy" decoding="async"><span>Bienestar</span></div></div>
+      </div>
+    </section>
+
+    <section class="booking section" id="reservas">
+      <div class="container booking__card"><div class="booking__copy"><p class="eyebrow">Reservas</p><h2 class="display">Tu momento<br>empieza aquí.</h2><p class="body-copy">Cuéntanos qué tratamiento te interesa o agenda una evaluación para recibir orientación personalizada.</p><div class="booking__buttons"><a class="btn" href="#agenda">Preparar reserva</a><a class="btn btn--quiet" href="tel:+56996849805">Llamar</a></div></div>
+        <div class="booking__hours"><div class="hours-row"><span>LUNES — VIERNES</span><span>09:30 — 19:30</span></div><div class="hours-row"><span>SÁBADO</span><span>10:00 — 15:00</span></div><div class="hours-row"><span>DOMINGO</span><span>CERRADO</span></div><p class="booking__note">ATENCIÓN CON RESERVA PREVIA</p></div>
+      </div>
+    </section>
+
+    <section class="faq section">
+      <div class="container faq__grid"><div><p class="eyebrow">Preguntas frecuentes</p><h2 class="display">Antes de<br>tu visita.</h2></div>
+        <div class="faq-list">
+          <details><summary>¿Qué tratamiento me recomiendan?</summary><p>Depende de las características y necesidades de tu piel. Podemos comenzar con una evaluación para orientarte y definir una alternativa adecuada.</p></details>
+          <details><summary>¿Debo agendar previamente?</summary><p>Sí. Trabajamos con reserva previa para dedicar el tiempo necesario a cada sesión y mantener una experiencia tranquila.</p></details>
+          <details><summary>¿Cuánto dura una limpieza facial?</summary><p>La limpieza facial profunda tiene una duración aproximada de 60 minutos, aunque puede variar levemente según la evaluación y el protocolo elegido.</p></details>
+          <details><summary>¿Puedo maquillarme después del tratamiento?</summary><p>Dependerá del tratamiento y de tu piel. Al finalizar la sesión te entregaremos indicaciones de cuidado generales; ante una condición particular, consulta con un profesional de salud.</p></details>
+          <details><summary>¿Atienden hombres y mujeres?</summary><p>Sí. Nuestros tratamientos están disponibles para todas las personas y se adaptan a las necesidades individuales de cada piel.</p></details>
+          <details><summary>¿Los tratamientos son personalizados?</summary><p>Sí. Antes de comenzar conversamos sobre tus hábitos, objetivos y necesidades para ajustar el cuidado de forma responsable.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="location section">
+      <div class="container location__grid"><div class="location__copy"><p class="eyebrow">Providencia · Santiago</p><h2 class="display">Ven a<br>regalarte<br><em>un momento.</em></h2><p class="address">Av. Providencia 2100<br>Providencia<br>Santiago, Chile</p><div class="location__actions"><a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Av.%20Providencia%202100%2C%20Providencia%2C%20Santiago%2C%20Chile" target="_blank" rel="noopener">CÓMO LLEGAR ↗</a></div><div class="location__facts"><span>METRO CERCANO</span><span>ESTACIONAMIENTO CERCANO</span><span>ATENCIÓN CON RESERVA</span></div></div>
+        <div class="map" aria-label="Mapa real de ubicación de Élan Studio en Av. Providencia 2100">
+          <iframe title="Mapa de Élan Studio en Av. Providencia 2100, Providencia" src="https://maps.google.com/maps?output=embed&q=Av.%20Providencia%202100%2C%20Providencia%2C%20Santiago%2C%20Chile" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto"><div class="container contact__grid"><div><p class="eyebrow">Contacto</p><h2 class="display" style="font-size:clamp(1.7rem,3vw,3rem)">Conversemos.</h2></div><div class="contact__item"><small>WhatsApp</small><a data-wa-message="Hola, quisiera consultar disponibilidad para agendar un tratamiento en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20agendar%20un%20tratamiento%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener">+56 9 9684 9805</a></div><div class="contact__item"><small>Instagram · Email</small><a href="https://www.instagram.com/elan.studio" target="_blank" rel="noopener">@elan.studio</a><br><a href="mailto:hola@elanstudio.cl">hola@elanstudio.cl</a></div><div class="contact__item"><small>Dirección</small><address>Av. Providencia 2100<br>Providencia · Santiago</address></div></div></section>
+
+    <section class="reservation section" id="agenda">
+      <div class="container reservation__grid">
+        <div class="reservation__intro">
+          <p class="eyebrow">Agenda tu hora</p>
+          <h2 class="display">Reserva<br><em>tu sesión.</em></h2>
+          <p class="body-copy">Completa tus preferencias y prepararemos un mensaje para consultar disponibilidad directamente por WhatsApp.</p>
+          <p class="reservation__note">Esta solicitud no confirma automáticamente la hora. El equipo responderá para coordinar tu reserva.</p>
+        </div>
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field form-field--wide">
+              <label for="booking-treatment">Tratamiento</label>
+              <select id="booking-treatment" name="treatment" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option>Limpieza facial profunda</option>
+                <option>Hidratación facial</option>
+                <option>Peeling</option>
+                <option>Radiofrecuencia facial</option>
+                <option>Drenaje linfático</option>
+                <option>Masaje relajante</option>
+                <option>Evaluación</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="booking-date">Fecha</label>
+              <input id="booking-date" name="date" type="date" required>
+            </div>
+            <div class="form-field">
+              <label for="booking-time">Horario preferido</label>
+              <input id="booking-time" name="time" type="time" required>
+              <p class="form-hint">Sujeto a confirmación de disponibilidad.</p>
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="booking-name">Nombre</label>
+              <input id="booking-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="booking-notes">Observaciones opcionales</label>
+              <textarea id="booking-notes" name="notes" placeholder="Cuéntanos si es tu primera sesión o si hay algo que debamos saber."></textarea>
+            </div>
+          </div>
+          <div class="booking-form__footer">
+            <p>Se abrirá WhatsApp con tu solicitud preparada. Podrás revisarla antes de enviarla.</p>
+            <button class="btn" type="submit">Agendar por WhatsApp <span>↗</span></button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="final-cta section"><div class="container"><p class="eyebrow" style="justify-content:center">Tu próxima pausa</p><h2 class="display">Haz espacio<br>para cuidarte.</h2><p>Agenda tu próxima sesión y déjanos acompañarte en tu rutina de cuidado.</p><div class="final-cta__buttons"><a class="btn" href="#agenda">Agendar hora</a><a class="btn btn--quiet" href="#tratamientos">Ver tratamientos</a></div></div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer__grid"><div class="footer__brand"><a class="brand" href="#inicio"><svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor"/><path d="M31 13c-8 1-14 6-14 13 0 5 4 8 9 7 4-1 7-4 8-8-5 2-10 2-15 0M17 34c4-7 8-12 14-16" fill="none" stroke="currentColor" stroke-linecap="round"/></svg><span class="brand__name"><strong>ÉLAN</strong><span>STUDIO</span></span></a><p class="footer__tagline">ESTÉTICA · PIEL · BIENESTAR</p></div><div><h4>Explorar</h4><nav class="footer__links"><a href="#tratamientos">Tratamientos</a><a href="#facial">Facial</a><a href="#corporal">Corporal</a><a href="#nosotros">Nosotros</a><a href="#reservas">Reservas</a><a href="#contacto">Contacto</a><a href="https://www.instagram.com/elan.studio" target="_blank" rel="noopener">Instagram</a></nav></div><div class="footer__contact"><h4>Visítanos</h4><p>Av. Providencia 2100<br>Providencia · Santiago</p><a href="tel:+56996849805">+56 9 9684 9805</a><br><a href="mailto:hola@elanstudio.cl">hola@elanstudio.cl</a></div></div><div class="footer__bottom"><span>© 2026 Élan Studio.</span><span>Concepto web demostrativo.</span></div></div></footer>
+
+  <a class="floating-book" data-wa-message="Hola, quisiera consultar disponibilidad para agendar un tratamiento en Élan Studio." href="https://wa.me/56996849805?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20agendar%20un%20tratamiento%20en%20%C3%89lan%20Studio." target="_blank" rel="noopener" aria-label="Agendar por WhatsApp"><span class="floating-book__icon" aria-hidden="true">W</span> Agendar</a>
+
+  <script>
+    (() => {
+      const phone = "56996849805";
+      const whatsappUrl = (message) => `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      document.querySelectorAll("[data-wa-message]").forEach((link) => {
+        const message = link.dataset.waMessage;
+        link.href = whatsappUrl(message);
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
+        });
+      });
+
+      const form = document.getElementById("booking-form");
+      const dateInput = document.getElementById("booking-date");
+      const status = document.getElementById("form-status");
+      const now = new Date();
+      const pad = (value) => String(value).padStart(2, "0");
+      const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      dateInput.min = today;
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        status.textContent = "";
+
+        if (!form.reportValidity()) {
+          status.textContent = "Completa los campos requeridos para preparar tu solicitud.";
+          return;
+        }
+
+        if (dateInput.value < today) {
+          status.textContent = "Selecciona una fecha desde hoy en adelante.";
+          dateInput.focus();
+          return;
+        }
+
+        const data = new FormData(form);
+        const [year, month, day] = data.get("date").split("-");
+        const lines = [
+          "Hola, quisiera consultar disponibilidad para agendar una sesión en Élan Studio.",
+          "",
+          `Tratamiento: ${data.get("treatment")}`,
+          `Fecha: ${day}/${month}/${year}`,
+          `Horario preferido: ${data.get("time")}`,
+          `Nombre: ${data.get("name").trim()}`
+        ];
+        const notes = data.get("notes").trim();
+        if (notes) lines.push(`Observaciones: ${notes}`);
+        lines.push("", "¿Me confirman disponibilidad?");
+
+        window.open(whatsappUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
+        status.textContent = "Solicitud preparada. Revisa WhatsApp para continuar.";
+      });
+    })();
+  </script>
+</body>
+</html>
